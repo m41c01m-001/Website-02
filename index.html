@@ -1,210 +1,225 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Quick-Links</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>Quick Links</title>
   <style>
-    /* Basic reset (mobile-first) */
-    *, *::before, *::after {
-      box-sizing: border-box;
+    :root {
+      color-scheme: dark;
+      --page: #0b111a;
+      --panel: rgba(9, 18, 31, .76);
+      --panel-border: rgba(177, 198, 222, .13);
+      --text: #edf3fa;
+      --muted: #9eafc2;
+      --accent: #6bb8ff;
+      --accent-soft: rgba(75, 157, 231, .16);
+      --gap: 12px;
     }
-
-    :root{
-      --primary-color: #e0e0e0;
-      --secondary-color: #909090;
-      --accent-color: #ffffff;
-      --bg-opacity: 0.82;
-      --gap: 1rem;
-    }
-
-    html,body{
-      height:100%;
-      margin:0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: #000; /* fallback while image loads */
-    }
-
-    /* Background image + overlay using ::before for better stacking and safe-area support */
-    body{
-      min-height:100vh;
-      position:relative;
-      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-      color:#fff;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      display:flex;
-      align-items:flex-start;
-      justify-content:center;
-      overflow-x:hidden;
-      padding: 20px;
-    }
-
-    body::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      background-image: url('Background001.webp');
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 42px 22px 54px;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background-color: #07111f;
+      background-image:
+        linear-gradient(rgba(4, 10, 19, .40), rgba(4, 10, 19, .56)),
+        url("quick-links-background.jpg");
+      background-position: center center;
       background-size: cover;
-      background-position: center;
-      opacity: var(--bg-opacity);
-      z-index:0;
-      pointer-events:none;
-      will-change: transform;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
     }
-
-    /* Content wrapper sits above the background */
-    .wrap{
-      position:relative;
-      z-index:1;
-      width:100%;
-      max-width:1200px;
+    .shell { width: min(1120px, 100%); margin: 0 auto; }
+    header { margin: 0 0 30px; text-align: center; }
+    .eyebrow {
+      margin: 0 0 9px;
+      color: var(--accent);
+      font-size: .72rem;
+      font-weight: 750;
+      letter-spacing: .24em;
+      text-transform: uppercase;
     }
-
-    /* Title / neon style */
-    h2{
-      margin: 0 0 1.25rem 0;
-      text-align:center;
-      font-size: clamp(1rem, 3.5vw, 1.25rem);
-      color:#1212e6;
-      letter-spacing:4px;
-      text-transform:uppercase;
-      font-weight:700;
-      text-shadow:
-        0 0 12px rgba(18,18,230,0.5),
-        0 0 22px rgba(18,18,230,0.35);
-      animation: neonGlow 1.8s infinite alternate;
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 5vw, 3.15rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+      font-weight: 760;
     }
-
-    @keyframes neonGlow {
-      from { text-shadow: 0 0 8px rgba(18,18,230,0.35), 0 0 18px rgba(18,18,230,0.25); }
-      to   { text-shadow: 0 0 18px rgba(18,18,230,0.6), 0 0 36px rgba(18,18,230,0.45); }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: .98rem; }
+    main { display: grid; gap: 18px; }
+    .section {
+      padding: 20px;
+      border: 1px solid var(--panel-border);
+      border-radius: 17px;
+      background: var(--panel);
+      box-shadow: 0 16px 42px rgba(0,0,0,.18);
+      backdrop-filter: blur(12px);
     }
-
-    /* Responsive grid for links */
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 15px;
+      color: #dce8f5;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .section-head::before {
+      content: "";
+      width: 4px;
+      height: 17px;
+      border-radius: 5px;
+      background: var(--accent);
+      box-shadow: 0 0 14px rgba(107,184,255,.35);
+    }
     .links {
-      display:grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* smaller min for mobile friendliness */
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: var(--gap);
-      width:100%;
-      margin-bottom: 1rem;
     }
-
-    /* Link pills — use flex to center, allow wrapping, responsive padding and font-size */
-    .links a{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-decoration:none;
-      background: linear-gradient(45deg, var(--secondary-color), var(--primary-color));
-      color: var(--accent-color);
-      padding: .6rem 1rem; /* reduced and responsive */
-      border-radius: 999px;
-      font-weight:700;
-      font-size: clamp(.92rem, 2.5vw, 1.1rem);
-      text-transform:uppercase;
-      letter-spacing:1px;
-      transition: transform .18s ease, box-shadow .18s ease;
-      box-shadow: 0 0 20px rgba(18,18,230,0.9);
-      min-height:44px; /* accessible touch target */
-      text-align:center;
-      white-space: normal; /* allow wrapping if needed */
-      word-break: keep-all;
-      cursor: pointer; /* apply only to interactive element */
+    a.tile {
+      display: flex;
+      min-height: 60px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid rgba(172, 197, 224, .15);
+      border-radius: 11px;
+      color: var(--text);
+      background: linear-gradient(135deg, rgba(47, 65, 85, .72), rgba(31, 44, 61, .8));
+      text-decoration: none;
+      font-size: .91rem;
+      font-weight: 650;
+      letter-spacing: .005em;
+      transition: transform .18s ease, border-color .18s ease, background .18s ease, box-shadow .18s ease;
     }
-
-    .links a:hover,
-    .links a:focus{
-      transform: translateY(-4px) scale(1.03);
-      box-shadow: 0 6px 28px rgba(18,18,230,0.9);
-      outline: none;
+    .tile-main { display: flex; min-width: 0; align-items: center; gap: 11px; }
+    .site-icon {
+      display: grid;
+      width: 32px;
+      height: 32px;
+      flex: 0 0 32px;
+      place-items: center;
+      overflow: hidden;
+      border: 1px solid rgba(190, 211, 235, .13);
+      border-radius: 9px;
+      background: rgba(235, 244, 255, .96);
+      box-shadow: 0 2px 8px rgba(0,0,0,.12);
     }
-
-    .links a:focus{
-      box-shadow: 0 0 0 3px rgba(18,18,230,0.22);
+    .site-icon img { display: block; width: 23px; height: 23px; object-fit: contain; }
+    .tile-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    a.tile::after {
+      content: "↗";
+      color: #829bb5;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: color .18s ease, transform .18s ease;
     }
-
-    /* Smaller spacing on small devices */
-    @media (max-width:420px){
-      :root { --gap: .6rem; }
-      .wrap { padding-left:6px; padding-right:6px; }
-      .links a { padding: .5rem .75rem; }
+    a.tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(107,184,255,.58);
+      background: linear-gradient(135deg, rgba(53, 83, 112, .9), rgba(34, 54, 76, .95));
+      box-shadow: 0 8px 22px rgba(0,0,0,.2);
     }
-
-    /* Larger screens: increase gaps and keep nicer proportions */
-    @media (min-width:900px){
-      :root { --gap: 1.25rem; }
-      .links a { padding: .95rem 1.5rem; }
+    a.tile:hover::after { color: var(--accent); transform: translate(2px,-2px); }
+    a.tile:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .featured { border-color: rgba(107,184,255,.27); }
+    footer { margin-top: 22px; color: #74879c; text-align: center; font-size: .78rem; }
+    @media (max-width: 600px) {
+      body { padding: 30px 14px 38px; }
+      header { margin-bottom: 23px; }
+      .section { padding: 16px; border-radius: 14px; }
+      .links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      a.tile { min-height: 54px; padding: 10px 11px; font-size: .84rem; gap: 8px; }
+      .tile-main { gap: 8px; }
+      .site-icon { width: 29px; height: 29px; flex-basis: 29px; border-radius: 8px; }
+      .site-icon img { width: 21px; height: 21px; }
     }
-
-    /* Respect very narrow viewports (old phones) */
-    @media (max-width:320px){
-      .links { grid-template-columns: 1fr; gap: .5rem; }
-      h2 { font-size: 1rem; letter-spacing:3px; }
+    @media (max-width: 360px) {
+      .links { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h2>Quick-Links</h2>
-    
-    <div class="links">
-      <a href="https://m41c01m-001.github.io/Website-01/" target="_blank" rel="noopener">My-Site-01</a>
-      <a href="https://m41c01m-001.github.io/Website-02/" target="_blank" rel="noopener">My-Site-02</a>
-      <a href="https://m41c01m-001.github.io/Website-03/" target="_blank" rel="noopener">My-Site-03</a>
-      <a href="https://github.com/" target="_blank" rel="noopener">Github</a>
-    </div>
+  <div class="shell">
+    <header>
+      <p class="eyebrow">Personal dashboard</p>
+      <h1>Quick Links</h1>
+      <p class="subtitle">Frequently used websites, tools and live information.</p>
+    </header>
 
-    <div class="links">
-      <a href="https://leezacookviolinist.com/" target="_blank" rel="noopener">Leeza-Website</a>
-    </div>
-    
-    <div class="links">
-      <a href="https://huggingface.co/chat/" target="_blank" rel="noopener">HC-AI</a>
-      <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
-      <a href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-    
-    <div class="links">
-      <a href="https://start.duckduckgo.com/" target="_blank" rel="noopener">Duck</a>
-      <a href="https://yandex.com" target="_blank" rel="noopener">Yandex</a>
-      <a href="https://www.google.com" target="_blank" rel="noopener">Google</a>
-    </div>
-    
-    <div class="links">
-      <a href="https://www.startpage.com" target="_blank" rel="noopener">Start</a>
-      <a href="https://search.brave.com/" target="_blank" rel="noopener">Brave</a>
-      <a href="https://rt-english.com/" target="_blank" rel="noopener">RT</a>
-    </div>
-    
-    <div class="links">
-      <a href="https://app.weatherfront.com" target="_blank" rel="noopener">WeatherFront</a>
-      <a href="https://www.youtube.com/@RyanHallYall/streams" target="_blank" rel="noopener">RyanHall</a>
-      <a href="https://www.youtube.com/@MaxVelocityWX/streams" target="_blank" rel="noopener">Max-Vel</a>
-    </div>
-    
-    <div class="links">
-      <a href="https://www.youtube.com/user/Suspicious0bservers/videos" target="_blank" rel="noopener">SpaceWeather</a>
-      <a href="https://www.youtube.com/@DailyDoseOfInternet/videos" target="_blank" rel="noopener">Daily Dose</a>
-      <a href="https://www.youtube.com/@keshe.foundation/streams" target="_blank" rel="noopener">KFSSI</a>
-    </div>
-    
-    <div class="links">
-      <a href="https://www.windy.com/52.123/0.895?clouds,51.737,0.895,8,m:e51agcE" target="_blank" rel="noopener">Windy</a>
-      <a href="https://www.netweather.tv/live-weather/radar" target="_blank" rel="noopener">Rain-Radar</a>
-    </div>
+    <main>
+      <section class="section">
+        <h2 class="section-head">My websites &amp; projects</h2>
+        <div class="links">
+          <a class="tile" href="https://m41c01m-001.github.io/Website-01/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=m41c01m-001.github.io&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">My-Site-01</span></span></a>
+          <a class="tile" href="https://m41c01m-001.github.io/Website-02/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=m41c01m-001.github.io&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">My-Site-02</span></span></a>
+          <a class="tile" href="https://m41c01m-001.github.io/Website-03/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=m41c01m-001.github.io&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">My-Site-03</span></span></a>
+          <a class="tile" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=github.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Github</span></span></a>
+          <a class="tile featured" href="https://leezacookviolinist.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=leezacookviolinist.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Leeza-Website</span></span></a>
+          <a class="tile" href="https://rt-english.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=rt-english.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">RT</span></span></a>
+        </div>
+      </section>
 
-    <div class="links">
-      <a href="https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg" target="_blank" rel="noopener">Aurora</a>
-      <a href="https://earthquake.usgs.gov/earthquakes/map/?extent=-80.47407,-48.51563&extent=80.41571,448.24219&listOnlyShown=true&baseLayer=terrain" target="_blank" rel="noopener">Earthquakes</a>
-    </div>
+      <section class="section">
+        <h2 class="section-head">Weather &amp; forecasting &amp; Earthquakes</h2>
+        <div class="links">
+          <a class="tile" href="https://app.weatherfront.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=app.weatherfront.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">WeatherFront</span></span></a>
+          <a class="tile" href="https://www.youtube.com/@RyanHallYall/streams" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">RyanHall</span></span></a>
+          <a class="tile" href="https://www.youtube.com/@MaxVelocityWX/streams" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Max-Vel</span></span></a>
+          <a class="tile" href="https://www.youtube.com/user/Suspicious0bservers/videos" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">SpaceWeather</span></span></a>
+          <a class="tile" href="https://www.windy.com/52.123/0.895?clouds,51.737,0.895,8,m:e51agcE" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.windy.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Windy</span></span></a>
+          <a class="tile" href="https://www.netweather.tv/live-weather/radar" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.netweather.tv&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Rain-Radar</span></span></a>
+          <a class="tile" href="https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.jpg" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=services.swpc.noaa.gov&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Aurora</span></span></a>
+          <a class="tile" href="https://earthquake.usgs.gov/earthquakes/map/?extent=-80.47407,-48.51563&amp;extent=80.41571,448.24219&amp;listOnlyShown=true&amp;baseLayer=terrain" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=earthquake.usgs.gov&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Earthquakes</span></span></a>
+        </div>
+      </section>
 
+      <section class="section">
+        <h2 class="section-head">Live feeds &amp; communication</h2>
+        <div class="links">
+          <a class="tile" href="https://adsb.lol" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=adsb.lol&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">ADSB ✈</span></span></a>
+          <a class="tile" href="https://web.whatsapp.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=web.whatsapp.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">WhatsApp</span></span></a>
+          <a class="tile" href="https://www.youtube.com/@DailyDoseOfInternet/videos" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Daily Dose</span></span></a>
+          <a class="tile" href="https://www.youtube.com/@keshe.foundation/streams" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.youtube.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">KFSSI</span></span></a>
+          <a class="tile" href="https://x.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=x.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">X</span></span></a>
+        </div>
+      </section>
 
-    <div class="links">
-      <a href="https://x.com/" target="_blank" rel="noopener">X</a>
-      <a href="https://www.amazon.co.uk/" target="_blank" rel="noopener">Amazon</a>
-    </div>
+      <section class="section">
+        <h2 class="section-head">Shopping &amp; search</h2>
+        <div class="links">
+          <a class="tile" href="https://www.amazon.co.uk/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.amazon.co.uk&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Amazon</span></span></a>
+          <a class="tile" href="https://start.duckduckgo.com/" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=start.duckduckgo.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Duck</span></span></a>
+          <a class="tile" href="https://yandex.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=yandex.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Yandex</span></span></a>
+          <a class="tile" href="https://www.google.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.google.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Google</span></span></a>
+          <a class="tile" href="https://www.startpage.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=www.startpage.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Start</span></span></a>
+        </div>
+      </section>
 
+      <section class="section">
+        <h2 class="section-head">AI &amp; research tools</h2>
+        <div class="links">
+          <a class="tile featured" href="https://chat.openai.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=chat.openai.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">ChatGPT</span></span></a>
+          <a class="tile" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=gemini.google.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Gemini</span></span></a>
+          <a class="tile" href="https://claude.ai" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=claude.ai&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Claude</span></span></a>
+          <a class="tile" href="https://chat.deepseek.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=chat.deepseek.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">DeepSeek</span></span></a>
+          <a class="tile" href="https://search.brave.com" target="_blank" rel="noopener noreferrer"><span class="tile-main"><span class="site-icon"><img src="https://www.google.com/s2/favicons?domain=search.brave.com&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer"></span><span class="tile-label">Brave</span></span></a>
+        </div>
+      </section>
+    </main>
+    <footer>Quick access · Opens links in a new tab</footer>
   </div>
 </body>
 </html>
